@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { User } from "@/types";
+import { useMealStore } from "./mealStore";
 
 interface AuthState {
   token: string | null;
@@ -22,19 +23,25 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
       hasHydrated: false,
 
-      setAuth: ({ token, user }) =>
+      setAuth: ({ token, user }) => {
+        useMealStore.getState().setCurrentUser(String(user.id));
+
         set({
           token,
           user,
           isAuthenticated: true,
-        }),
+        });
+      },
 
-      logout: () =>
+      logout: () => {
+        useMealStore.getState().setCurrentUser(null);
+
         set({
           token: null,
           user: null,
           isAuthenticated: false,
-        }),
+        });
+      },
 
       setHasHydrated: (value) =>
         set({
@@ -50,6 +57,10 @@ export const useAuthStore = create<AuthState>()(
         isAuthenticated: state.isAuthenticated,
       }),
       onRehydrateStorage: () => (state) => {
+        if (state?.user?.id) {
+          useMealStore.getState().setCurrentUser(String(state.user.id));
+        }
+
         state?.setHasHydrated(true);
       },
     },

@@ -15,10 +15,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import type { MealHistoryItem } from "@/types";
+
+const EMPTY_HISTORY: MealHistoryItem[] = [];
 
 function MealHistoryTableComponent() {
-  const history = useMealStore((state) => state.history);
+  const currentUserId = useMealStore((state) => state.currentUserId);
+  const historyByUser = useMealStore((state) => state.historyByUser);
   const clearHistory = useMealStore((state) => state.clearHistory);
+
+  const history = currentUserId ? historyByUser[currentUserId] || EMPTY_HISTORY : EMPTY_HISTORY;
 
   if (history.length === 0) {
     return (
@@ -40,7 +46,7 @@ function MealHistoryTableComponent() {
   }
 
   return (
-    <section className="overflow-hidden p-5 rounded-3xl border border-slate-300 bg-white shadow-sm dark:border-white/10 dark:bg-slate-950/50">
+    <section className="overflow-hidden rounded-3xl border border-slate-300 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-slate-950/50">
       <div className="flex flex-col gap-4 border-b border-slate-200 px-6 py-5 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-white">

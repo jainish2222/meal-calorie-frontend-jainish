@@ -23,8 +23,13 @@ export default function DashboardPage() {
   const { isReady, isAuthorized } = useAuthGuard();
 
   const user = useAuthStore((state) => state.user);
-  const historyCount = useMealStore((state) => state.history.length);
 
+  const currentUserId = useMealStore((state) => state.currentUserId);
+  const historyByUser = useMealStore((state) => state.historyByUser);
+
+  const history = currentUserId ? historyByUser[currentUserId] || [] : [];
+  const historyCount = history.length;
+  
   const fullName = useMemo(
     () => formatName(user?.first_name, user?.last_name) || "User",
     [user?.first_name, user?.last_name],

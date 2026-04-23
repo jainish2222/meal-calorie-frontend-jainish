@@ -236,7 +236,7 @@ const MacroList = memo(function MacroList({
       className="group relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white/80 p-5 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-black"
       aria-labelledby={`${title}-heading`}
     >
-      <GlowBackground />
+      {/* <GlowBackground /> */}
 
       <div className="relative z-10">
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -618,7 +618,7 @@ const IngredientPanel = memo(function IngredientPanel({
       className="group relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white/80 p-5 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-black"
       aria-labelledby="matched-usda-food-heading"
     >
-      <GlowBackground />
+      {/* <GlowBackground /> */}
 
       <div className="relative z-10">
         <h3
