@@ -35,16 +35,19 @@ A modern and responsive calorie tracking frontend built with **Next.js**, **Type
 - Recharts
 
 ## Project Structure
-
-bash
+```bash
 src/
 ├── app/
 │   ├── layout.tsx
 │   ├── page.tsx
-│   ├── login/page.tsx
-│   ├── register/page.tsx
-│   ├── dashboard/page.tsx
-│   └── calories/page.tsx
+│   ├── login/
+│   │   └── page.tsx
+│   ├── register/
+│   │   └── page.tsx
+│   ├── dashboard/
+│   │   └── page.tsx
+│   └── calories/
+│       └── page.tsx
 ├── components/
 │   ├── auth/
 │   ├── layout/
@@ -56,6 +59,7 @@ src/
 ├── stores/
 ├── types/
 └── assets/
+```
 Getting Started
 1. Clone the repository
 git clone https://github.com/jainish2222/meal-calorie-frontend-jainish.git
